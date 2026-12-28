@@ -51,11 +51,20 @@ Entries whose source URL ends in `.pdf` download directly. The other 75 are in `
 
 ## Local copy (Docker)
 
-`scripts/sync-from-pi.sh` mirrors the Pi's `/srv/library` to `build/library`. Then:
+A copy of the library on your computer, for browsing or testing changes. `scripts/sync-from-pi.sh` mirrors the Pi's `/srv/library` (pages, ZIMs, maps, PDFs, search index) to `build/library`. Rerun it to pick up changes, and restart `kiwix` if ZIMs were added. Then:
 
 ```sh
-docker compose -f compose/docker-compose.yml up -d    # http://localhost:8000/
+docker compose -f compose/docker-compose.yml up -d    # http://localhost:8000/, keyword search only
 ```
+
+For AI search too, start the `ai` profile and pull the model once (1.4GB, kept in a Docker volume):
+
+```sh
+docker compose -f compose/docker-compose.yml --profile ai up -d
+docker compose -f compose/docker-compose.yml exec ollama ollama pull qwen3:1.7b
+```
+
+Docker Desktop's VM has few CPUs, so the AI steps can take longer than on the Pi. Set `OLLAMA_URL` to use an Ollama already running on the host instead. Settings come from the shell environment: `WEB_PORT` (default 8000), `LIBRARY_DIR`, `SEARCH_MODEL`, `OLLAMA_URL`.
 
 ## Layout
 

@@ -36,19 +36,31 @@ services:
       - ../pi/captive/captive-portal.py:/app/captive-portal.py:ro
     restart: unless-stopped
 
-  # Keyword search works alone; AI search needs Ollama on the Mac with SEARCH_MODEL pulled.
+  # Keyword search works alone; AI search needs the ollama service (profile "ai") or OLLAMA_URL.
   search:
     image: python:3.14-alpine
     command: ["python3", "-I", "/app/library-search.py"]
     environment:
       SEARCH_LISTEN: 0.0.0.0:8098
       KIWIX_URL: http://kiwix:8080
-      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
       SEARCH_MODEL: ${SEARCH_MODEL:-qwen3:1.7b}
     volumes:
       - ../pi/search/library-search.py:/app/library-search.py:ro
       - ${LIBRARY_DIR:-../build/library}:/srv/library:ro
     restart: unless-stopped
 
+  # Started with --profile ai; pull the model once: docker compose ... exec ollama ollama pull qwen3:1.7b
+  ollama:
+    image: ollama/ollama:0.40.26
+    profiles: ["ai"]
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
 volumes:
   caddy-data:
+  ollama-models:
