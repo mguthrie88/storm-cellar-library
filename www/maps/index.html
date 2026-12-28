@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline map</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 15px/1.3 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  #bar { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 60px); }
+  #bar a, #bar button { background: #fff; border: 1px solid #888; border-radius: 6px; padding: 6px 10px; font: inherit; color: #111; text-decoration: none; cursor: pointer; }
+  #coords { position: absolute; bottom: 28px; left: 8px; z-index: 2; background: rgba(255,255,255,.9); border-radius: 6px; padding: 4px 8px; font-family: ui-monospace, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="bar">
+  <a href="/">Home</a>
+  <button id="whole">Whole map</button>
+</div>
+<div id="coords">Tap the map for coordinates</div>
+<!-- config.js (written by scripts/deploy-www.sh from MAP_PLACES and MAP_START) sets window.MAP_CONFIG -->
+<script src="config.js"></script>
+<script src="lib/maplibre-gl-csp.js"></script>
+<script src="lib/pmtiles.js"></script>
+<script src="lib/basemaps.js"></script>
+<script>
+const cfg = window.MAP_CONFIG || {};
+const base = new URL('.', location.href).href;
+maplibregl.setWorkerUrl(base + 'lib/maplibre-gl-csp-worker.js');
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol('pmtiles', protocol.tile);
+const tilesUrl = base + 'southeast.pmtiles';
+const archive = new pmtiles.PMTiles(tilesUrl);
+protocol.add(archive);
+
+const map = new maplibregl.Map({
+  container: 'map',
+  center: cfg.start ? cfg.start.slice(0, 2) : [0, 0],
+  zoom: cfg.start ? cfg.start[2] : 1,
+  maxZoom: 18,
+  style: {
+    version: 8,
+    glyphs: base + 'fonts/{fontstack}/{range}.pbf',
+    sprite: base + 'sprites/v4/light',
+    sources: {
+      protomaps: {
+        type: 'vector',
+        url: 'pmtiles://' + tilesUrl,
+        attribution: '© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://protomaps.com">Protomaps</a>',
+      },
+    },
+    layers: basemaps.layers('protomaps', basemaps.namedFlavor('light'), { lang: 'en' }),
+  },
+});
+window.map = map;
+map.on('error', (e) => console.error('map error:', e.error && e.error.message));
+map.addControl(new maplibregl.NavigationControl(), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-left');
+
+let bounds;
+archive.getHeader().then((h) => {
+  bounds = [[h.minLon, h.minLat], [h.maxLon, h.maxLat]];
+  map.setMaxBounds([[Math.max(-180, h.minLon - 1.5), Math.max(-85, h.minLat - 1)], [Math.min(180, h.maxLon + 1.5), Math.min(85, h.maxLat + 1)]]);
+  if (!cfg.start) map.fitBounds(bounds, { animate: false });
+});
+
+const coords = document.getElementById('coords');
+map.on('click', (e) => {
+  const { lat, lng } = e.lngLat;
+  coords.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+});
+
+const whole = document.getElementById('whole');
+whole.addEventListener('click', () => bounds && map.fitBounds(bounds));
+for (const p of cfg.places || []) {
+  const b = document.createElement('button');
+  b.textContent = p.name;
+  b.addEventListener('click', () => map.flyTo({ center: [p.go[0], p.go[1]], zoom: p.go[2] }));
+  whole.before(b);
+}
+</script>
+</body>
+</html>

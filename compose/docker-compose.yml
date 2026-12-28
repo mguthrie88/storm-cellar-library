@@ -1,0 +1,39 @@
+# Mac copy of the Pi library. Fill $LIBRARY_DIR first with scripts/sync-from-pi.sh.
+# Run: docker compose -f compose/docker-compose.yml up -d   then open http://localhost:${WEB_PORT:-8000}/
+name: localpi
+
+services:
+  web:
+    image: caddy:2.11
+    ports:
+      - "${WEB_PORT:-8000}:80"
+    environment:
+      KIWIX_UPSTREAM: kiwix:8080
+      PORTAL_UPSTREAM: portal:8099
+    volumes:
+      - ../pi/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${LIBRARY_DIR:-../build/library}:/srv/library:ro
+      - caddy-data:/data
+    depends_on:
+      - kiwix
+    restart: unless-stopped
+
+  kiwix:
+    image: ghcr.io/kiwix/kiwix-serve:3.7.0
+    entrypoint: ["/usr/bin/dumb-init", "--", "/usr/local/bin/kiwix-serve"]
+    command: ["--library", "--monitorLibrary", "--port=8080", "--urlRootLocation=/kiwix", "--customIndex=/srv/library/generated/kiwix-index.html", "/srv/library/library.xml"]
+    volumes:
+      - ${LIBRARY_DIR:-../build/library}:/srv/library:ro
+    restart: unless-stopped
+
+  portal:
+    image: python:3.14-alpine
+    command: ["python3", "-I", "/app/captive-portal.py"]
+    environment:
+      PORTAL_LISTEN: 0.0.0.0:8099
+    volumes:
+      - ../pi/captive/captive-portal.py:/app/captive-portal.py:ro
+    restart: unless-stopped
+
+volumes:
+  caddy-data:

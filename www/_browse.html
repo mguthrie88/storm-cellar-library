@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents{{if .CanGoUp}}: {{html .Name}}{{end}}</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 1rem auto; padding: 0 1rem; }
+  li { margin: .5rem 0; }
+  small { color: #777; }
+</style>
+</head>
+<body>
+<a href="/">&larr; Library home</a>{{if .CanGoUp}} &middot; <a href="..">Up one folder</a>{{end}}
+<h1>Documents{{if .CanGoUp}}: {{html .Name}}{{end}}</h1>
+<ul>
+{{- range .Items}}
+<li><a href="{{html .URL}}">{{html .Name}}</a>{{if not .IsDir}} <small>{{.HumanSize}}</small>{{end}}</li>
+{{- end}}
+</ul>
+</body>
+</html>

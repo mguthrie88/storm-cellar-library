@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Switch wlan0 between the Library hotspot and joining a saved Wi-Fi network. Run `wifi-mode help`.
+set -euo pipefail
+
+PROFILES=/etc/localpi/wifi
+STATE=/etc/localpi/wifi-mode
+PROFILE_STATE=/etc/localpi/wifi-profile
+CLIENT_NETPLAN=/etc/netplan/60-wifi-client.yaml
+AP_SRC=/etc/localpi/wlan0-ap.network
+AP_NETWORK=/etc/systemd/network/20-wlan0-ap.network
+HOSTAPD_CONF=/etc/hostapd/hostapd.conf
+UNIT=wifi-mode-switch
+WAIT=${WIFI_WAIT:-60}
+
+usage() {
+  cat <<EOF
+wifi-mode status            show the current mode and addresses
+wifi-mode ap                run the Library hotspot (the normal mode)
+wifi-mode client [profile]  join a saved Wi-Fi network (default: home); returns to
+                            the hotspot if no address within ${WAIT}s, or after a boot
+wifi-mode list              list saved Wi-Fi networks
+wifi-mode add <profile>     save a Wi-Fi network (asks for SSID and password)
+wifi-mode remove <profile>  delete a saved Wi-Fi network
+wifi-mode ap-password       change the hotspot password
+Switching drops SSH sessions that run over Wi-Fi; Ethernet sessions stay up.
+EOF
+}
+
+die() { echo "wifi-mode: $*" >&2; exit 1; }
+wlan_ipv4() { ip -4 -o addr show dev wlan0 2>/dev/null | awk '{print $4}' | head -1; }
+wait_ipv4() { for _ in $(seq "$1"); do [ -n "$(wlan_ipv4)" ] && return 0; sleep 1; done; return 1; }
+valid_name() { [[ $1 =~ ^[a-z0-9_-]+$ ]] || die "profile names use a-z, 0-9, - and _"; }
+yaml_str() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; printf '"%s"' "$s"; }
+# Unlike `netplan apply`, this leaves eth0 alone: networkd only reconfigures links whose files changed.
+netplan_reload() { netplan generate; systemctl daemon-reload; networkctl reload; }
+
+switch_ap() {
+  systemctl disable wifi-fallback.service 2>/dev/null || true
+  rm -f "$CLIENT_NETPLAN"
+  netplan_reload
+  systemctl stop netplan-wpa-wlan0.service 2>/dev/null || true
+  install -m 644 "$AP_SRC" "$AP_NETWORK"
+  networkctl reload
+  systemctl unmask hostapd
+  systemctl enable hostapd dnsmasq
+  systemctl restart hostapd
+  networkctl reconfigure wlan0
+  systemctl restart dnsmasq
+  echo ap > "$STATE"
+  wait_ipv4 15 || die "hotspot started but wlan0 has no address"
+  echo "hotspot up: $(sed -n 's/^ssid=//p' "$HOSTAPD_CONF") at $(wlan_ipv4)"
+}
+
+switch_client() {
+  local p=$1
+  [ -f "$PROFILES/$p.yaml" ] || die "no saved network '$p' (see wifi-mode list)"
+  systemctl disable --now hostapd dnsmasq 2>/dev/null || true
+  rm -f "$AP_NETWORK"
+  networkctl reload
+  ip -4 addr flush dev wlan0
+  install -m 600 "$PROFILES/$p.yaml" "$CLIENT_NETPLAN"
+  netplan_reload
+  systemctl restart netplan-wpa-wlan0.service
+  networkctl reconfigure wlan0
+  echo client > "$STATE"
+  echo "$p" > "$PROFILE_STATE"
+  systemctl enable wifi-fallback.service 2>/dev/null
+  if wait_ipv4 "$WAIT"; then
+    echo "joined '$p': $(wlan_ipv4)"
+  else
+    echo "no address from '$p' after ${WAIT}s; returning to the hotspot"
+    switch_ap
+    exit 1
+  fi
+}
+
+# Run the switch as its own unit so it finishes even if this SSH session drops.
+detach() {
+  systemctl is-active --quiet "$UNIT" && die "a switch is already running"
+  systemctl reset-failed "$UNIT" 2>/dev/null || true
+  systemd-run --quiet --unit="$UNIT" --collect /usr/local/sbin/wifi-mode _switch "$@"
+  local id; id=$(systemctl show -p InvocationID --value "$UNIT")
+  echo "switching (if this session drops, reconnect and run: wifi-mode status)"
+  while systemctl is-active --quiet "$UNIT"; do sleep 1; done
+  journalctl _SYSTEMD_INVOCATION_ID="$id" -o cat | grep -vE 'symlink|^Removed' || true
+}
+
+status() {
+  local mode; mode=$(cat "$STATE" 2>/dev/null || echo unknown)
+  echo "mode:    $mode"
+  if [ "$mode" = client ]; then
+    echo "profile: $(cat "$PROFILE_STATE" 2>/dev/null)"
+    iw dev wlan0 link | sed -n 's/^[[:space:]]*SSID: /ssid:    /p'
+  else
+    echo "ssid:    $(sed -n 's/^ssid=//p' "$HOSTAPD_CONF")"
+  fi
+  echo "wlan0:   $(wlan_ipv4)"
+  echo "eth0:    $(ip -4 -o addr show dev eth0 | awk '{print $4}' | head -1)"
+  echo "hostapd: $(systemctl is-active hostapd || true), dnsmasq: $(systemctl is-active dnsmasq || true)"
+}
+
+add() {
+  local p=${1:?profile name}; valid_name "$p"
+  local ssid pass
+  read -r -p "SSID: " ssid; [ -n "$ssid" ] || die "SSID is empty"
+  read -r -s -p "Password (blank for an open network): " pass; echo
+  if [ -n "$pass" ] && { [ ${#pass} -lt 8 ] || [ ${#pass} -gt 63 ]; }; then die "WPA passwords are 8-63 characters"; fi
+  umask 077
+  {
+    printf 'network:\n  version: 2\n  wifis:\n    wlan0:\n      optional: true\n      dhcp4: true\n'
+    printf '      dhcp4-overrides:\n        route-metric: 600\n      access-points:\n'
+    if [ -n "$pass" ]; then
+      printf '        %s:\n          password: %s\n' "$(yaml_str "$ssid")" "$(yaml_str "$pass")"
+    else
+      printf '        %s: {}\n' "$(yaml_str "$ssid")"
+    fi
+  } > "$PROFILES/$p.yaml"
+  echo "saved '$p'; join it with: wifi-mode client $p"
+}
+
+ap_password() {
+  local pass
+  read -r -s -p "New hotspot password (8-63 characters): " pass; echo
+  { [ ${#pass} -ge 8 ] && [ ${#pass} -le 63 ]; } || die "WPA passwords are 8-63 characters"
+  [[ $pass != *$'\n'* ]] || die "password has a newline"
+  local tmp; tmp=$(mktemp); grep -v '^wpa_passphrase=' "$HOSTAPD_CONF" > "$tmp"; printf 'wpa_passphrase=%s\n' "$pass" >> "$tmp"
+  install -m 600 "$tmp" "$HOSTAPD_CONF"; rm -f "$tmp"
+  if [ "$(cat "$STATE" 2>/dev/null)" = ap ]; then systemctl restart hostapd; fi
+  echo "hotspot password changed; devices must rejoin with the new one"
+}
+
+cmd=${1:-status}
+case $cmd in
+  help|-h|--help) usage; exit 0 ;;
+esac
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+
+case $cmd in
+  status) status ;;
+  ap) detach ap ;;
+  client) p=${2:-home}; valid_name "$p"; [ -f "$PROFILES/$p.yaml" ] || die "no saved network '$p'"; detach client "$p" ;;
+  list) for f in "$PROFILES"/*.yaml; do [ -e "$f" ] || continue; printf '%-12s %s\n' "$(basename "$f" .yaml)" "$(grep -A1 'access-points:' "$f" | tail -1 | sed 's/^ *//; s/: *{*}*$//')"; done ;;
+  add) add "${2:-}" ;;
+  remove) p=${2:?profile name}; valid_name "$p"; rm -f "$PROFILES/$p.yaml"; echo "removed '$p'" ;;
+  ap-password) ap_password ;;
+  _switch) if [ "$2" = ap ]; then switch_ap; else switch_client "$3"; fi ;;
+  _fallback) [ "$(cat "$STATE" 2>/dev/null)" = client ] || exit 0; wait_ipv4 90 || { echo "no client Wi-Fi after boot; starting hotspot"; switch_ap; } ;;
+  *) usage; exit 1 ;;
+esac

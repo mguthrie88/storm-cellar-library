@@ -1,0 +1,16 @@
+[Unit]
+Description=Library hotspot captive-portal helper
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/localpi/captive-portal.py
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

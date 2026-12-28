@@ -1,0 +1,17 @@
+[Unit]
+Description=Kiwix offline library server
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/kiwix-serve --library --monitorLibrary --port=8080 --urlRootLocation=/kiwix --customIndex=/srv/library/generated/kiwix-index.html /srv/library/library.xml
+DynamicUser=yes
+ReadOnlyPaths=/srv/library
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

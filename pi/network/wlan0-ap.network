@@ -1,0 +1,10 @@
+# wlan0 while it runs the Library hotspot; installed by wifi-mode ap.
+[Match]
+Name=wlan0
+
+[Network]
+Address=10.42.0.1/24
+ConfigureWithoutCarrier=yes
+LinkLocalAddressing=no
+IPv6AcceptRA=no
+IPMasquerade=ipv4

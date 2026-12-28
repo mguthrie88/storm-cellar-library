@@ -1,0 +1,30 @@
+# folder	filename	source url	what it covers
+#title	Water: drinking, wells, sanitation
+#section	drinking	Drinking water
+#section	sources	Springs and wells
+#section	sanitation	Sanitation and waste
+#section	graywater	Graywater
+drinking	WHO Technical Notes - Drinking Water in Emergencies.pdf	https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/technical-notes-on-wash-in-emergencies	WHO/WEDC notes 1-6, 9, 11, 12, 15 merged: cleaning wells, boreholes and tanks, point-of-use treatment, chlorine testing, water quantities
+drinking	EPA Emergency Disinfection of Drinking Water.pdf	https://19january2021snapshot.epa.gov/sites/static/files/2017-09/documents/emergency_disinfection_of_drinking_water_sept2017.pdf	Boil and bleach doses per gallon (2017)
+drinking	IFRC Household Water Treatment and Safe Storage.pdf	https://wash.ifrc.org/wp-content/uploads/2025/06/ifrc-hwts-manual-english.pdf	Field manual: settling, filtering, chlorine, SODIS, safe storage
+drinking	CAWST Intro to Household Water Treatment.pdf	https://www.pseau.org/outils/ouvrages/cawst_an_introduction_to_household_water_treatment_and_safe_storage_2009.pdf	Training manual on the multi-barrier approach (2009)
+drinking	CAWST Household Water Treatment Fact Sheets.pdf	https://www.pseau.org/outils/ouvrages/cawst_household_water_treatment_safe_storage_factsheets_compilation_2011.pdf	One sheet per method: how it works, how to build and run it (2011)
+drinking	CAWST Biosand Filter Manual.pdf	https://www.ctahr.hawaii.edu/hawaiirain/Library/Guides&Manuals/CAWST%20files/Biosand%20Filter%20Manual_Version%2010_Sep%2009[1].pdf	Building and running a biosand filter (2009)
+drinking	Texas Manual on Rainwater Harvesting.pdf	https://www.twdb.texas.gov/publications/brochures/conservation/doc/RainwaterHarvestingManual_3rdedition.pdf	Catchment, first flush, tanks, sizing, treatment for drinking (2005)
+drinking	Virginia Tech Shock Chlorination of Wells.pdf	https://ext.vt.edu/content/dam/pubs_ext_vt_edu/442/442-663/BSE-257.pdf	Disinfecting a private well or spring, with bleach amounts
+sources	NC State Protecting Water Supply Springs.pdf	https://content.ces.ncsu.edu/publication/protecting-water-supply-springs	Developing and protecting a spring for household use in NC (AG 473-15; web page saved as PDF)
+sources	Hart Spring Box Design Construction and Maintenance.pdf	https://inspectapedia.com/water/Spring-Box-Design_HartW.pdf	Spring box design, building and upkeep, with drawings (Michigan Tech, 2003)
+sources	SKAT Spring Catchment.pdf	https://www.pseau.org/outils/ouvrages/skat_4_spring_catchment.pdf	Spring catchment design and construction for gravity supply (SKAT, 2001)
+sources	Oxfam Spring Protection.pdf	https://www.pseau.org/outils/ouvrages/oxfam_uk_spring_protection_2008.pdf	Short brief: protecting a spring and building a spring box (2008)
+sources	Peace Corps Wells Construction Hand Dug and Hand Drilled.pdf	https://www.govinfo.gov/content/pkg/GOVPUB-PE1-PURL-gpo174254/pdf/GOVPUB-PE1-PURL-gpo174254.pdf	Digging, lining, drilling by hand and finishing a well (Peace Corps)
+sources	Abbott Hand Dug Wells Construction Manual.pdf	https://Sswm.info/sites/default/files/reference_attachments/ABBOT%204000%20Hand%20Dug%20Well%20Manual.pdf	Hand-dug well choice of technology, tools and step-by-step construction
+sanitation	WHO Technical Notes - Sanitation, Waste and Hygiene in Emergencies.pdf	https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/technical-notes-on-wash-in-emergencies	WHO/WEDC notes 7, 8, 10, 13, 14 merged: solid waste, dead bodies, hygiene, latrine planning and options
+sanitation	TC 4-02.3 Field Hygiene and Sanitation.pdf	https://www.armywriter.com/board/references/TC4-02x3.pdf	Army field latrines, waste disposal, handwashing, pest control (2015)
+sanitation	MSF Public Health Engineering.pdf	https://medicalguidelines.msf.org/sites/default/files/2022-06/Public_health_engineering_2010.pdf	MSF manual: water supply, treatment, latrines, waste, vector control (2010)
+sanitation	Eawag Compendium of Sanitation Systems.pdf	https://www.eawag.ch/en/department/sandec/publications/compendium/	Every toilet, treatment and reuse technology with diagrams (2014)
+sanitation	Humanure Handbook 4th Ed.pdf	https://www.humanurehandbook.com/contents.html	Composting toilets and thermophilic composting of human waste (2019); chapters merged
+sanitation	Humanure Loo Construction.pdf	https://www.humanurehandbook.com/downloads/Loo_Construction.pdf	Plans for a sawdust toilet
+sanitation	NC State Septic System Owners Guide.pdf	https://content.ces.ncsu.edu/septic-system-owners-guide	NC septic care and record keeping (web page saved as PDF)
+sanitation	NC State Septic Systems and Their Maintenance.pdf	https://content.ces.ncsu.edu/septic-systems-and-their-maintenance	How NC septic systems work and fail (web page saved as PDF)
+graywater	SF Graywater Design Manual 2018.pdf	https://www.ebmud.com/download_file/force/1665/777	Laundry-to-landscape, branched drain and pumped systems (SFPUC, 2018)
+graywater	Oasis Laundry to Landscape.pdf	https://oasisdesign.net/greywater/createanoasis/LaundryToLandscape.pdf	Art Ludwig's laundry-to-landscape plans (public domain, 2008)

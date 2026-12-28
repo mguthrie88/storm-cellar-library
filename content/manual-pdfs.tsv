@@ -1,0 +1,78 @@
+# PDFs on the doc shelves that lack a direct .pdf link. Save each to build/docs-staging/<path>; check the page count.
+# method: print = headless Chrome print-to-PDF of the page; merge = parts linked from the page joined in order (pdfunite); download = the URL serves the PDF; landing = PDF linked from the page.
+# path	method	pages	source_url
+water/drinking/WHO Technical Notes - Drinking Water in Emergencies.pdf	merge	40	https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/technical-notes-on-wash-in-emergencies
+water/sources/NC State Protecting Water Supply Springs.pdf	print	7	https://content.ces.ncsu.edu/publication/protecting-water-supply-springs
+water/sanitation/WHO Technical Notes - Sanitation, Waste and Hygiene in Emergencies.pdf	merge	20	https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/technical-notes-on-wash-in-emergencies
+water/sanitation/Eawag Compendium of Sanitation Systems.pdf	landing	180	https://www.eawag.ch/en/department/sandec/publications/compendium/
+water/sanitation/Humanure Handbook 4th Ed.pdf	merge	305	https://www.humanurehandbook.com/contents.html
+water/sanitation/NC State Septic System Owners Guide.pdf	print	9	https://content.ces.ncsu.edu/septic-system-owners-guide
+water/sanitation/NC State Septic Systems and Their Maintenance.pdf	print	12	https://content.ces.ncsu.edu/septic-systems-and-their-maintenance
+water/graywater/SF Graywater Design Manual 2018.pdf	download	84	https://www.ebmud.com/download_file/force/1665/777
+medical/general/WHO IMAI District Clinician Manual Vol 1.pdf	landing	504	https://iris.who.int/handle/10665/77751
+medical/general/WHO International Medical Guide for Ships 3rd Ed.pdf	landing	492	https://iris.who.int/handle/10665/43814
+medical/trauma/WHO-ICRC Basic Emergency Care.pdf	landing	240	https://iris.who.int/handle/10665/275635
+medical/trauma/WHO Surgical Care at the District Hospital.pdf	landing	514	https://iris.who.int/handle/10665/42564
+medical/trauma/Primary Surgery Vol 2 Trauma 2nd Ed.pdf	landing	586	https://global-help.org/products/primary-surgery-vol-2-2/
+medical/trauma/ICRC War Surgery Vol 1.pdf	landing	358	https://www.icrc.org/en/publication/0973-war-surgery-working-limited-resources-armed-conflict-and-other-situations-violence
+medical/trauma/ICRC War Surgery Vol 2.pdf	landing	640	https://www.icrc.org/en/publication/4105-war-surgery-working-limited-resources-armed-conflict-and-other-situations-violence
+medical/trauma/JTS Prolonged Casualty Care Guidelines with PFC CPGs.pdf	merge	194	https://jts.health.mil/index.cfm/PI_CPGs/cpgs
+medical/drugs/WHO Model Formulary 2008.pdf	landing	644	https://iris.who.int/handle/10665/44053
+medical/drugs/WHO Model Formulary for Children 2010.pdf	landing	528	https://iris.who.int/handle/10665/44309
+medical/drugs/FDA Insulin Storage and Switching in an Emergency.pdf	print	6	https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency
+medical/dental/Hesperian Where There Is No Dentist 2025.pdf	merge	229	https://en.hesperian.org/hhg/Where_There_Is_No_Dentist
+medical/children-women/WHO Pocket Book of Hospital Care for Children.pdf	landing	438	https://iris.who.int/handle/10665/81170
+medical/children-women/WHO The Treatment of Diarrhoea.pdf	landing	50	https://iris.who.int/handle/10665/43209
+medical/children-women/WHO Managing Complications in Pregnancy and Childbirth.pdf	landing	492	https://iris.who.int/handle/10665/255760
+medical/children-women/Hesperian Where Women Have No Doctor.pdf	merge	572	https://en.hesperian.org/hhg/Where_Women_Have_No_Doctor
+medical/nursing/OpenStax Clinical Nursing Skills.pdf	landing	1347	https://openstax.org/details/books/clinical-nursing-skills
+medical/nursing/WHO mhGAP Intervention Guide 2.0.pdf	landing	174	https://iris.who.int/handle/10665/250239
+medical/nursing/WHO Psychological First Aid.pdf	landing	64	https://iris.who.int/handle/10665/44615
+medical/herbal/WHO Monographs on Selected Medicinal Plants Vol 1.pdf	landing	297	https://iris.who.int/handle/10665/42052
+medical/herbal/WHO Monographs on Selected Medicinal Plants Vol 2.pdf	landing	358	https://iris.who.int/handle/10665/42052
+medical/herbal/WHO Monographs on Selected Medicinal Plants Vol 3.pdf	landing	390	https://iris.who.int/handle/10665/42052
+medical/herbal/WHO Monographs on Selected Medicinal Plants Vol 4.pdf	landing	456	https://iris.who.int/handle/10665/42052
+food/garden/NC State Western NC Planting Calendar.pdf	landing	6	https://content.ces.ncsu.edu/western-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs
+food/garden/NC State AG-06 Home Vegetable Gardening Quick Reference.pdf	landing	8	https://content.ces.ncsu.edu/home-vegetable-gardening-a-quick-reference-guide
+food/garden/NC State EGH Ch01 Soils and Plant Nutrients.pdf	print	63	https://content.ces.ncsu.edu/extension-gardener-handbook/1-soils-and-plant-nutrients
+food/garden/NC State EGH Ch02 Composting.pdf	print	30	https://content.ces.ncsu.edu/2-composting
+food/garden/NC State EGH Ch04 Insects.pdf	print	53	https://content.ces.ncsu.edu/4-insects
+food/garden/NC State EGH Ch05 Diseases and Disorders.pdf	print	97	https://content.ces.ncsu.edu/5-diseases-and-disorders
+food/garden/NC State EGH Ch13 Propagation.pdf	print	52	https://content.ces.ncsu.edu/13-propagation
+food/garden/NC State EGH Ch16 Vegetable Gardening.pdf	print	81	https://content.ces.ncsu.edu/extension-gardener-handbook/16-vegetable-gardening
+food/garden/NC State EGH Ch17 Organic Gardening.pdf	print	46	https://content.ces.ncsu.edu/17-organic-gardening
+food/garden/NC State EGH AppE Season Extenders.pdf	print	11	https://content.ces.ncsu.edu/appendix-e-season-extenders-and-greenhouses
+food/garden/SARE Managing Cover Crops Profitably.pdf	landing	248	https://www.sare.org/resources/managing-cover-crops-profitably-3rd-edition/
+food/fruit-grain/NC State EGH Ch14 Small Fruits.pdf	print	70	https://content.ces.ncsu.edu/14-small-fruits
+food/fruit-grain/NC State EGH Ch15 Tree Fruit and Nuts.pdf	print	74	https://content.ces.ncsu.edu/15-tree-fruit-and-nuts
+food/fruit-grain/NC State Production Guide for Smaller Orchard Plantings.pdf	landing	16	https://content.ces.ncsu.edu/north-carolina-production-guide-for-smaller-orchard-plantings
+food/preserve/USDA Complete Guide to Home Canning 2015.pdf	merge	197	https://nchfp.uga.edu/resources/category/usda-guide
+food/preserve/WSU Storing Vegetables and Fruits at Home.pdf	landing	12	https://pubs.extension.wsu.edu/storing-vegetables-and-fruits-at-home
+food/preserve/MSState P2648 Curing Pork Products at Home.pdf	landing	2	https://extension.msstate.edu/publications/curing-pork-products-home
+food/preserve/VT FST-513 Dry Curing Virginia-Style Ham at Home.pdf	landing	9	https://www.pubs.ext.vt.edu/458/458-223/458-223.html
+food/preserve/UGA B1437 Sausage Making at Home.pdf	landing	46	https://fieldreport.caes.uga.edu/publications/B1437/
+food/livestock/ACES ANR-2457 Dairy Goat and Sheep Operations in the Southeast.pdf	landing	98	https://www.aces.edu/blog/topics/livestock/dairy-goat-and-sheep-operations-in-the-southeast-production-guide/
+food/livestock/USDA AH335 Beekeeping in the United States.pdf	landing	203	https://ageconsearch.umn.edu/record/322041
+food/livestock/HBHC Tools for Varroa Management 9th Ed.pdf	landing	50	https://honeybeehealthcoalition.org/resources/varroa-management/
+power/electrical/NEETS Modules 1-5 Basic Electricity, Wiring, Generators and Motors.pdf	merge	1019	https://everyspec.com/USN/NAVEDTRA/
+power/electrical/NAVEDTRA 14026 Construction Electrician Basic.pdf	download	346	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14026_JAN1998.018375.PDF
+power/electrical/NAVEDTRA 14027 Construction Electrician Intermediate.pdf	download	286	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14027_OCT1998.018377.PDF
+power/plumbing/EPA Manual of Individual and Non-Public Water Supply Systems.pdf	download	196	https://nepis.epa.gov/Exe/ZyPDF.cgi/2000U9HN.PDF?Dockey=2000U9HN.PDF
+power/building/NAVEDTRA 14040 Blueprint Reading and Sketching.pdf	download	177	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14040_MAY1994.018376.PDF
+power/building/FEMA P-234 Repairing Your Flooded Home.pdf	download	58	https://whitesidecountyil.gov/DocumentCenter/View/253/Repairing-your-flooded-home-PDF
+power/metal/NAVEDTRA 14250 Steelworker Vol 1.pdf	download	237	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14250_VOLUME-1_NOV1996.018385.PDF
+power/metal/NAVEDTRA 14251 Steelworker Vol 2.pdf	download	409	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14251_VOLUME-2_NOV1996.018386.PDF
+power/tools/NAVEDTRA 14256 Tools and Their Uses.pdf	download	368	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14256_JUN1992.018379.PDF
+power/heat/NRAES-23 Heating with Wood and Coal.pdf	download	74	https://ecommons.cornell.edu/server/api/core/bitstreams/c9e3f7fe-5a18-4170-8e56-422869e0183d/content
+power/heat/EPA Burn Wise - Dry Firewood, Moisture Testing and Wood Shed Plan.pdf	merge	5	https://19january2025snapshot.epa.gov/burnwise/brochures-and-flyers-learn-about-burning-wood-right-way
+mechanical/small-engines/TM 5-685 Operation Maintenance and Repair of Auxiliary Generators.pdf	landing	123	https://everyspec.com/ARMY/TM-Tech-Manual/tm5_685_5083/
+mechanical/chainsaws/USFS Saws That Sing - A Guide to Using Crosscut Saws.pdf	landing	72	https://www.fs.usda.gov/t-d/php/library_card.php?p_num=0423+2822P
+mechanical/chainsaws/USFS Crosscut Saw Manual.pdf	landing	35	https://www.fs.usda.gov/t-d/php/library_card.php?p_num=7771+2508
+mechanical/vehicles/TM 9-8000 Principles of Automotive Vehicles.pdf	landing	780	https://everyspec.com/ARMY/TM-Tech-Manual/TM_9-8000_CHG-1_48512/
+mechanical/vehicles/NAVEDTRA 14050 Construction Mechanic Advanced.pdf	landing	414	https://archive.org/details/navedtra-14050-construction-mechanic-advanced-1992
+mechanical/vehicles/TM 9-2610-200-14 Care Maintenance Repair and Inspection of Pneumatic Tires.pdf	landing	272	https://everyspec.com/ARMY/TM-Tech-Manual/TM9-2610-200-14_SEP2005_50548/
+mechanical/recovery-field/TM 9-2320-356-BD Battlefield Damage Assessment and Repair for Wheeled Vehicles.pdf	landing	283	https://everyspec.com/ARMY/TM-Tech-Manual/TM9-2320-356-BD_6195/
+mechanical/recovery-field/ATP 4-31 Recovery and Battle Damage Assessment and Repair.pdf	download	154	https://ng.nc.gov/atp-4-31-recovery-and-bdar/open
+mechanical/recovery-field/FM 21-305 Manual for the Wheeled Vehicle Driver.pdf	landing	243	https://everyspec.com/ARMY/FM-Field-Manual/FM_21-305_14340/
+mechanical/recovery-field/Alberta Agriculture Farm Fuel Storage and Handling.pdf	landing	36	https://open.alberta.ca/publications/farm-fuel-storage-and-handling
+mechanical/recovery-field/ORNL Effectiveness of Aftermarket Gasoline Fuel Stabilizers.pdf	download	7	https://www.osti.gov/servlets/purl/1860579

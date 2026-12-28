@@ -1,0 +1,11 @@
+[Unit]
+Description=Return wlan0 to the Library hotspot if client Wi-Fi gets no address after boot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wifi-mode _fallback
+
+[Install]
+WantedBy=multi-user.target

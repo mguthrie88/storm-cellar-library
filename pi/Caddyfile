@@ -1,0 +1,26 @@
+# OS connectivity probes on the hotspot (dnsmasq points them here); keep in step with pi/captive/dnsmasq-captive.conf.
+http://captive.apple.com, http://www.appleiphonecell.com, http://www.itools.info, http://www.ibook.info, http://www.airport.us, http://www.thinkdifferent.us, http://connectivitycheck.gstatic.com, http://connectivitycheck.android.com, http://www.msftconnecttest.com, http://ipv6.msftconnecttest.com, http://detectportal.firefox.com, http://connectivity-check.ubuntu.com, http://nmcheck.gnome.org {
+	reverse_proxy {$PORTAL_UPSTREAM:localhost:8099}
+}
+
+:80 {
+	@text not path *.pmtiles *.pbf *.png *.pdf
+	encode @text gzip
+
+	handle /portal/* {
+		reverse_proxy {$PORTAL_UPSTREAM:localhost:8099}
+	}
+	handle /kiwix* {
+		reverse_proxy {$KIWIX_UPSTREAM:localhost:8080}
+	}
+	handle_path /docs/* {
+		root * /srv/library/docs
+		file_server {
+			browse /srv/library/www/_browse.html
+		}
+	}
+	handle {
+		root * /srv/library/www
+		file_server
+	}
+}

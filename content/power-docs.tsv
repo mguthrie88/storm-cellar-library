@@ -1,0 +1,43 @@
+# folder	filename	source url	what it covers
+#title	Power and repair
+#section	solar-battery	Solar and batteries
+#section	generators	Generators
+#section	electrical	Electrical
+#section	plumbing	Plumbing and wells
+#section	building	Building and repair
+#section	metal	Metalworking and welding
+#section	tools	Tools
+#section	heat	Heating
+solar-battery	Sandia Stand-Alone PV Systems - Handbook of Recommended Design Practices.pdf	https://web.archive.org/web/2010id_/http://photovoltaics.sandia.gov/docs/PDF/Stand%20Alone.pdf	Sizing loads, arrays and battery banks, charge controllers, inverters, wiring and grounding for off-grid solar, with worksheets (1995)
+solar-battery	Sandia Maintenance and Operation of Stand-Alone PV Systems.pdf	https://web.archive.org/web/2010id_/http://photovoltaics.sandia.gov/docs/PDF/98TLREF13.pdf	Inspecting, maintaining and troubleshooting off-grid PV arrays, batteries, controllers and inverters, with checklists (1991)
+solar-battery	Sandia PV Power Systems and the National Electrical Code - Suggested Practices.pdf	https://digital.library.unt.edu/ark:/67531/metadc738778/m2/1/high_res_d/808812.pdf	Safe PV wiring: conductor sizing, fusing, disconnects, grounding and battery cabling (2001)
+solar-battery	USBR FIST 3-6 Storage Battery Maintenance and Principles.pdf	https://www.usbr.gov/power/data/fist/fist3_6/fist3-6.pdf	Lead-acid and NiCd battery principles, charging, testing, maintenance and safety (2020)
+generators	UGA B1174 Standby Electric Power Systems for Agriculture.pdf	https://openscholar.uga.edu/record/24981/files/B1174.pdf	Sizing a standby generator, transfer switches, installation, wiring, operation and maintenance (UGA Extension, c. 2009)
+generators	CPSC What to Know About Generators and Carbon Monoxide.pdf	https://www.cpsc.gov/s3fs-public/468_WhattoKnowGenerators_2022_v5.pdf	Portable generator placement and carbon monoxide safety (2022)
+generators	Wisconsin DATCP Generators Consumer Guide.pdf	https://datcp.wi.gov/Documents/Generators231.pdf	Choosing, connecting and safely running a home generator; backfeed dangers
+electrical	NEETS Modules 1-5 Basic Electricity, Wiring, Generators and Motors.pdf	https://everyspec.com/USN/NAVEDTRA/	Navy Electricity and Electronics Training Series 1-5 merged: DC and AC circuits, conductors and wiring, protective devices, generators, motors (1998)
+electrical	NEETS Module 16 Introduction to Test Equipment.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NEETS-v16-TMDE.00000501.pdf	Using multimeters, meggers and other test equipment to diagnose circuits (Navy)
+electrical	NAVEDTRA 14026 Construction Electrician Basic.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14026_JAN1998.018375.PDF	Navy Seabee electrician: power generation, distribution, interior wiring, safety (1998)
+electrical	NAVEDTRA 14027 Construction Electrician Intermediate.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14027_OCT1998.018377.PDF	Generator operation and maintenance, distribution, interior wiring, motors and controllers (1998)
+electrical	FM 5-424 Theater of Operations Electrical Systems.pdf	https://webarchive.library.unt.edu/web/20130213212857id_/http://armypubs.army.mil/doctrine/DR_pubs/dr_a/pdf/fm5_424.pdf	Army electrician manual: tools, load calculation, wiring methods, switches and fuses, generators (1997)
+plumbing	FM 3-34.471 Plumbing, Pipe Fitting, and Sewerage.pdf	https://archive.org/download/MManuals/UsArmyPlumbingPipe-fittingSewerage2001.pdf	Army plumbing manual: pipe and fittings, water supply, fixtures, repairs, drains and septic systems (2001)
+plumbing	Army EN5114-EN5115 Repair Valves and Fixtures, Clear Stoppages.pdf	https://archive.org/download/MManuals/UsArmyPlumbingVRepairValveFixtureControlDevices.pdf	Army Engineer School subcourses: step-by-step faucet, valve and toilet repair; clearing drain stoppages (merged with UsArmyPlumbingViClearWasteSys.Stoppages.pdf)
+plumbing	EPA Manual of Individual and Non-Public Water Supply Systems.pdf	https://nepis.epa.gov/Exe/ZyPDF.cgi/2000U9HN.PDF?Dockey=2000U9HN.PDF	Locating, building and protecting private wells and springs; pumps, pressure tanks, disinfection (EPA 570/9-91-004, 1991; scanned, no text layer)
+plumbing	UNL G2152 Private Wells - The Distribution System.pdf	https://extensionpubs.unl.edu/publication/g2152/pdf/view/g2152-2012.pdf	Well pressure switch, pressure tank and distribution piping (Nebraska Extension, 2012)
+plumbing	UNL G2153 Private Wells - Mechanical Components.pdf	https://extensionpubs.unl.edu/publication/g2153/pdf/view/g2153-2012.pdf	Well pumps, pitless adapters and pressure tank precharge (Nebraska Extension, 2012)
+plumbing	Purdue Protecting Plumbing and Appliances During a Winter Power Failure.pdf	https://www.extension.purdue.edu/news/inprepared/2022/02/_docs/protecting-plumbing-and-appliances-during-winter-power-failure-prepnote3.pdf	Draining and protecting pipes and appliances from freezing when the power is out (2022)
+building	NAVEDTRA 14040 Blueprint Reading and Sketching.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14040_MAY1994.018376.PDF	Reading construction, electrical and plumbing drawings and making sketches (1994)
+building	NAVEDTRA 14043 Builder 3 and 2 Vol 1.pdf	https://www.constructionknowledge.net/public_domain_documents/Builder_and_2_vol_1_NAVEDTRA_14043_1993.pdf	Navy Seabee builder: woodworking tools, fasteners, scaffolding, concrete and masonry (1993)
+building	NAVEDTRA 14044 Builder 3 and 2 Vol 2.pdf	https://www.constructionknowledge.net/public_domain_documents/Builder_3_and_2_vol_2_NAVEDTRA_14044_1994.pdf	Floor, wall and roof framing, roofing, insulation, exterior and interior finish, paint (1994)
+building	FM 5-426 Carpentry.pdf	https://archive.org/download/MManuals/UsArmyEngineerCarpentry1995.pdf	Army carpentry: tools, joints, framing, roofing, doors and windows, field buildings (1995)
+building	FEMA P-234 Repairing Your Flooded Home.pdf	https://whitesidecountyil.gov/DocumentCenter/View/253/Repairing-your-flooded-home-PDF	Step-by-step drying out, cleaning and restoring utilities and structure after a flood (FEMA/Red Cross, 2010)
+metal	NAVEDTRA 14250 Steelworker Vol 1.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14250_VOLUME-1_NOV1996.018385.PDF	Metal properties, heat treatment, oxy-fuel cutting and welding, brazing, stick, MIG and TIG welding (1996)
+metal	NAVEDTRA 14251 Steelworker Vol 2.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14251_VOLUME-2_NOV1996.018386.PDF	Sheet metal layout and fabrication, fiber line and wire rope, rigging, rebar (1996)
+metal	TC 9-237 Welding Theory and Application.pdf	https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/tc9_237.pdf	Army welding text: equipment, safety, joint design, gas and arc welding procedures by metal type (1993)
+metal	TC 9-524 Fundamentals of Machine Tools.pdf	https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/tc9_524.pdf	Drill press, lathe, mill and grinder use; measuring, threading and hand tools for repair work (1996)
+tools	NAVEDTRA 14256 Tools and Their Uses.pdf	https://everyspec.com/USN/NAVEDTRA/download.php?spec=NAVEDTRA_14256_JUN1992.018379.PDF	Hand and power tools, measuring tools, fasteners, sharpening and tool care (1992)
+tools	USFS Handtools for Trail Work.pdf	https://web.archive.org/web/2024id_/https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf05232810/pdf05232810dpi72.pdf	Choosing, using, sharpening and maintaining axes, saws, grub hoes, shovels and other hand tools (USFS, 2005)
+heat	NRAES-23 Heating with Wood and Coal.pdf	https://ecommons.cornell.edu/server/api/core/bitstreams/c9e3f7fe-5a18-4170-8e56-422869e0183d/content	Choosing, installing and operating wood and coal stoves, chimneys, fuel, creosote and safety (2003)
+heat	Maine Fire Marshal Woodstove Installation Standards.pdf	https://www1.maine.gov/DACF/mfs/projects/woodheatmaine/downloads/woodstove_installation.pdf	Wood stove clearances, floor protection, connector and chimney rules, with tables
+heat	EPA Burn Wise - Dry Firewood, Moisture Testing and Wood Shed Plan.pdf	https://19january2025snapshot.epa.gov/burnwise/brochures-and-flyers-learn-about-burning-wood-right-way	EPA flyers merged: burning dry wood cleanly, testing moisture, building a one-cord firewood shed (2015-2020)
+heat	CPSC Kerosene Heater Safety and Carbon Monoxide.pdf	https://www.cpsc.gov/s3fs-public/5052.pdf	Safe kerosene heater fuel and use (CPSC 5052, 2011) plus carbon monoxide hazards of fuel-burning appliances (CPSC 464)

@@ -1,0 +1,37 @@
+# folder	filename	source url	what it covers
+#title	Medical: care without a hospital
+#section	general	General, austere and primary care
+#section	trauma	Trauma, wounds, fractures, burns and surgery
+#section	drugs	Medicines and doses
+#section	dental	Dental
+#section	children-women	Children, pregnancy and women's health
+#section	nursing	Nursing, long-term care and mental health
+#section	herbal	Herbal medicine (WHO monographs)
+general	MSF Clinical Guidelines - Diagnosis and Treatment Manual.pdf	https://medicalguidelines.msf.org/sites/default/files/2026-05/guideline-170-en.pdf	MSF diagnosis and treatment of common illnesses by symptom and system, with drug doses (2025 export)
+general	WHO IMAI District Clinician Manual Vol 1.pdf	https://iris.who.int/handle/10665/77751	Quick Check, emergency treatment, poisoning, snakebite, burns, trauma, infection control and bedside procedures with limited resources (2011)
+general	WHO International Medical Guide for Ships 3rd Ed.pdf	https://iris.who.int/handle/10665/43814	Medical care by non-medical people with no doctor on hand: exam, diseases, injuries, medicine chest (2007)
+trauma	WHO-ICRC Basic Emergency Care.pdf	https://iris.who.int/handle/10665/275635	ABCDE approach to the acutely ill and injured, step-by-step skills (2018)
+trauma	WHO Surgical Care at the District Hospital.pdf	https://iris.who.int/handle/10665/42564	Wounds, suturing, fractures, burns, anaesthesia, emergency obstetric and abdominal surgery with basic equipment (2003)
+trauma	Primary Surgery Vol 2 Trauma 2nd Ed.pdf	https://global-help.org/products/primary-surgery-vol-2-2/	Trauma care for non-specialists in poor settings: closed fracture methods, traction, plaster, burns, head and chest injuries (2nd ed, Cotton)
+trauma	ICRC War Surgery Vol 1.pdf	https://www.icrc.org/en/publication/0973-war-surgery-working-limited-resources-armed-conflict-and-other-situations-violence	Wound debridement, delayed closure, infection, triage and mass casualties with limited resources (2010)
+trauma	ICRC War Surgery Vol 2.pdf	https://www.icrc.org/en/publication/4105-war-surgery-working-limited-resources-armed-conflict-and-other-situations-violence	Injury management by body region: head, face, chest, abdomen, limbs, fractures, amputations, burns (2013)
+trauma	JTS Prolonged Casualty Care Guidelines with PFC CPGs.pdf	https://jts.health.mil/index.cfm/PI_CPGs/cpgs	DoD guidelines for caring for a casualty for days without evacuation, merged with PFC CPGs on wounds, burns, pain and sedation, sepsis and eye injuries (2017-2021)
+drugs	MSF Essential Drugs.pdf	https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-339-en.pdf	Drug-by-drug doses, contraindications, pregnancy use and storage, plus antiseptics and IV fluids (2026 export)
+drugs	WHO Model Formulary 2008.pdf	https://iris.who.int/handle/10665/44053	Adult doses, interactions and cautions for the WHO essential medicines (2008)
+drugs	WHO Model Formulary for Children 2010.pdf	https://iris.who.int/handle/10665/44309	Paediatric doses by age and weight for essential medicines (2010)
+drugs	FDA Insulin Storage and Switching in an Emergency.pdf	https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency	Keeping insulin usable without refrigeration and switching products in an emergency (web page saved as PDF)
+dental	Hesperian Where There Is No Dentist 2025.pdf	https://en.hesperian.org/hhg/Where_There_Is_No_Dentist	Exams, cavities, abscesses, scaling, local anaesthetic, extractions, sterilizing instruments (2025 update; chapters merged; newer than the post-disaster ZIM copy)
+dental	JTS Management of Dental Emergencies in Deployed Setting.pdf	https://jts.health.mil/assets/docs/cpgs/Dental_CPG_V1_16-11-26.pdf	Military guideline for dental pain, infection, trauma and temporary restorations, including resource-limited options (2026)
+children-women	WHO Pocket Book of Hospital Care for Children.pdf	https://iris.who.int/handle/10665/81170	Triage, emergency signs and treatment of common childhood illnesses, with doses (2013)
+children-women	WHO The Treatment of Diarrhoea.pdf	https://iris.who.int/handle/10665/43209	Assessing dehydration and rehydration plans A, B and C with ORS amounts (2005)
+children-women	WHO Managing Complications in Pregnancy and Childbirth.pdf	https://iris.who.int/handle/10665/255760	Symptom-based management of bleeding, eclampsia, obstructed labour, infection; obstetric procedures (2017)
+children-women	MSF Essential Obstetric and Newborn Care.pdf	https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-449-en.pdf	Normal and complicated deliveries, postpartum haemorrhage, newborn resuscitation and care (2025 export)
+children-women	Hesperian Where Women Have No Doctor.pdf	https://en.hesperian.org/hhg/Where_Women_Have_No_Doctor	Women's health for laypeople: pregnancy, birth, family planning, infections, medicines pages (2024; chapters merged)
+nursing	OpenStax Clinical Nursing Skills.pdf	https://openstax.org/details/books/clinical-nursing-skills	Step-by-step nursing procedures: vital signs, hygiene, wound care, IVs, catheters, feeding, medication administration (2024, CC BY-NC-SA)
+nursing	JTS Nursing Interventions Wound Care and Splints in Prolonged Casualty Care.pdf	https://jts.health.mil/assets/docs/cpgs/Nursing_Interventions_PCC_08_July_2025_ID70_v1.1.pdf	Bedside care of a bed-bound patient for days: skin, pressure sores, hygiene, fluids, dressings, splints; written for non-medical people too (2025)
+nursing	WHO mhGAP Intervention Guide 2.0.pdf	https://iris.who.int/handle/10665/250239	Non-specialist assessment and treatment of depression, psychosis, epilepsy, dementia, substance use and suicide risk, with drugs (2016)
+nursing	WHO Psychological First Aid.pdf	https://iris.who.int/handle/10665/44615	Supporting people in acute distress after a disaster: look, listen, link (2011)
+herbal	WHO Monographs on Selected Medicinal Plants Vol 1.pdf	https://iris.who.int/handle/10665/42052	Monographs with uses, posology, contraindications and precautions (1999)
+herbal	WHO Monographs on Selected Medicinal Plants Vol 2.pdf	https://iris.who.int/handle/10665/42052	Monographs with uses, posology, contraindications and precautions (2002)
+herbal	WHO Monographs on Selected Medicinal Plants Vol 3.pdf	https://iris.who.int/handle/10665/42052	Monographs with uses, posology, contraindications and precautions (2007)
+herbal	WHO Monographs on Selected Medicinal Plants Vol 4.pdf	https://iris.who.int/handle/10665/42052	Monographs with uses, posology, contraindications and precautions (2009)

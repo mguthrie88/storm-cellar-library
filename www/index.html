@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline library</title>
+<style>
+  body { font: 17px/1.4 system-ui, sans-serif; max-width: 34em; margin: 2em auto; padding: 0 1em; }
+  h2 { font-size: 1em; margin: 1.6em 0 .4em; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+  a.big { display: block; padding: 14px 16px; margin: 10px 0; border: 1px solid #888; border-radius: 8px; text-decoration: none; color: #111; }
+  a.big small { display: block; color: #555; }</style>
+</head>
+<body>
+<h1>Offline library</h1>
+
+<h2>Guides (PDF)</h2>
+<a class="big" href="/docs/water/">Water<small>Drinking water, springs and wells, sanitation, graywater</small></a>
+<a class="big" href="/docs/medical/">Medical<small>Care without a hospital: trauma, medicines, dental, children, pregnancy, nursing</small></a>
+<a class="big" href="/docs/food/">Food<small>NC gardening, fruit, grain, canning and curing, livestock, bees</small></a>
+<a class="big" href="/docs/power/">Power and repair<small>Solar and batteries, generators, wiring, plumbing, building, heat</small></a>
+<a class="big" href="/docs/mechanical/">Mechanical<small>Small engines, chainsaws, cars and trucks, fuel storage</small></a>
+<a class="big" href="/docs/army/">Army manuals<small>Survival, first aid, casualty care, field water, sanitation, cold weather</small></a>
+
+<h2>Browse and search</h2>
+<a class="big" href="/kiwix/">Library<small>Military medicine, MedlinePlus, post-disaster PDFs, Appropedia, Q&amp;A sites (DIY, gardening, mechanics, ham...), Gutenberg farm and technology books</small></a>
+<a class="big" href="/maps/">Maps<small>Street map of the region</small></a>
+
+<script>fetch('/portal/allow', {cache: 'no-store'}).catch(() => {});</script>
+</body>
+</html>

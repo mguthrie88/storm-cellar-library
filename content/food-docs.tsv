@@ -1,0 +1,40 @@
+# folder	filename	source url	what it covers
+#title	Food: growing, preserving, livestock
+#section	garden	Vegetable garden, soil and pests
+#section	fruit-grain	Fruit, grain and field crops
+#section	preserve	Preserving and storing food
+#section	livestock	Livestock, bees and animal health
+garden	NC State Central NC Planting Calendar.pdf	https://uncggardens.uncg.edu/wp-content/uploads/2024/04/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs.pdf	AG-756-01 Piedmont (Charlotte) planting dates, spacing, days to harvest for annual vegetables, fruits and herbs
+garden	NC State Western NC Planting Calendar.pdf	https://content.ces.ncsu.edu/western-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs	AG-756-03 mountain (Henderson County) planting dates, spacing, days to harvest
+garden	NC State AG-06 Home Vegetable Gardening Quick Reference.pdf	https://content.ces.ncsu.edu/home-vegetable-gardening-a-quick-reference-guide	Beginner's guide: siting, plant families and rotation, planting, watering
+garden	NC State EGH Ch01 Soils and Plant Nutrients.pdf	https://content.ces.ncsu.edu/extension-gardener-handbook/1-soils-and-plant-nutrients	Extension Gardener Handbook (2022): soil texture, pH, liming, nutrients, organic matter (web page saved as PDF)
+garden	NC State EGH Ch02 Composting.pdf	https://content.ces.ncsu.edu/2-composting	Hot and cold composting, materials, problems, vermicomposting (web page saved as PDF)
+garden	NC State EGH Ch04 Insects.pdf	https://content.ces.ncsu.edu/4-insects	Identifying garden insects and mites, beneficials, damage types (web page saved as PDF)
+garden	NC State EGH Ch05 Diseases and Disorders.pdf	https://content.ces.ncsu.edu/5-diseases-and-disorders	Diagnosing plant diseases and disorders, with symptom tables by crop (web page saved as PDF)
+garden	NC State EGH Ch13 Propagation.pdf	https://content.ces.ncsu.edu/13-propagation	Seed starting, cuttings, layering, division, grafting (web page saved as PDF)
+garden	NC State EGH Ch16 Vegetable Gardening.pdf	https://content.ces.ncsu.edu/extension-gardener-handbook/16-vegetable-gardening	NC vegetable gardening: planning, beds, planting, watering, pests, crop-by-crop notes (web page saved as PDF)
+garden	NC State EGH Ch17 Organic Gardening.pdf	https://content.ces.ncsu.edu/17-organic-gardening	Growing without synthetic inputs: soil building, cover crops, organic pest control (web page saved as PDF)
+garden	NC State EGH AppE Season Extenders.pdf	https://content.ces.ncsu.edu/appendix-e-season-extenders-and-greenhouses	Row covers, cold frames, hoop houses, greenhouses (web page saved as PDF)
+garden	SARE Managing Cover Crops Profitably.pdf	https://www.sare.org/resources/managing-cover-crops-profitably-3rd-edition/	Cover crops for fertility and weed control: species, seeding rates, nitrogen from legumes (3rd ed, 2007)
+fruit-grain	NC State EGH Ch14 Small Fruits.pdf	https://content.ces.ncsu.edu/14-small-fruits	Blueberries, muscadines and bunch grapes, blackberries, strawberries in NC: planting, pruning, pests (web page saved as PDF)
+fruit-grain	NC State EGH Ch15 Tree Fruit and Nuts.pdf	https://content.ces.ncsu.edu/15-tree-fruit-and-nuts	Apples, peaches, pears, figs, pecans and more: rootstocks, planting, training and pruning (web page saved as PDF)
+fruit-grain	NC State Production Guide for Smaller Orchard Plantings.pdf	https://content.ces.ncsu.edu/north-carolina-production-guide-for-smaller-orchard-plantings	Small orchards of peaches, apples and pecans in NC: site, spacing, care (2016)
+fruit-grain	Peace Corps M0013 Traditional Field Crops.pdf	https://files.peacecorps.gov/documents/M0013_Traditional-Field-Crops.pdf	Hand-scale corn, sorghum, dry beans, peanuts, cowpeas: soil, planting, weeds, pests, harvest and threshing (1981)
+fruit-grain	FAO On-Farm Post-Harvest Management of Food Grains.pdf	https://www.fao.org/4/i0959e/i0959e00.pdf	Harvesting, threshing, drying and storing grain and beans on the farm, storage pests (2009)
+preserve	USDA Complete Guide to Home Canning 2015.pdf	https://nchfp.uga.edu/resources/category/usda-guide	All seven guides merged: principles, fruit, tomatoes, vegetables, meat/poultry/fish, pickles, jams; processing times by altitude (2015)
+preserve	WSU Storing Vegetables and Fruits at Home.pdf	https://pubs.extension.wsu.edu/storing-vegetables-and-fruits-at-home	EB1326E: storage temperatures and humidity by crop, pits, cellars, basements without refrigeration
+preserve	Michigan State E1696 Home Storage of Fruits and Vegetables.pdf	https://archive.lib.msu.edu/DMC/extension_publications/e1696/e1696-1982.pdf	Root cellar, mound and pit storage plans with diagrams, crop storage table (1982 archive copy)
+preserve	MSState P2648 Curing Pork Products at Home.pdf	https://extension.msstate.edu/publications/curing-pork-products-home	Dry and brine cure amounts for ham and bacon, cold-smoking temperatures
+preserve	VT FST-513 Dry Curing Virginia-Style Ham at Home.pdf	https://www.pubs.ext.vt.edu/458/458-223/458-223.html	Step-by-step country ham: cure, equalize, smoke, age, ham pests (458-223)
+preserve	UGA B1437 Sausage Making at Home.pdf	https://fieldreport.caes.uga.edu/publications/B1437/	Sausage basics: grinding, curing, smoking, safety, fresh/cooked/fermented recipes
+livestock	CVM Where There Is No Animal Doctor.pdf	https://cvm.org/Files/Books/WTINAD%20English%20A4%20Oct%2023%202024.pdf	Village vet manual for all farm animals: restraint, diagnosis, wounds, birthing, drugs and doses (2024 edition)
+livestock	CVM Raising Healthy Poultry.pdf	https://cvm.org/Files/Documents/Books/Book%20PDF's/download_Raising%20Healthy%20Poultry.pdf	Small-flock chickens: housing, feed rations from local grains, brooding, diseases and treatment
+livestock	UGA C969 Management Guide for the Backyard Flock.pdf	https://openscholar.uga.edu/record/23742/files/C969.pdf	Georgia backyard flock: housing, feed, water, egg and meat birds, biosecurity
+livestock	ATTRA Small-Scale Poultry Processing.pdf	https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2093/2023/06/SmScalePoultryProcess.pdf	On-farm chicken slaughter: killing, scalding, plucking, eviscerating, chilling, equipment (2003)
+livestock	Peace Corps R0041 Backyard Rabbit Production.pdf	https://files.peacecorps.gov/documents/R0041-Complete-Handbook-Backyard-Rabbit-Production.pdf	Meat rabbits: hutches and nest boxes, feeding, breeding and kindling, disease, slaughter and skins
+livestock	ACES ANR-1296 Small Ruminant Pocket Guide.pdf	https://williamson.agrilife.org/files/2011/07/goat_handbook_alabama_1.pdf	Alabama meat goat and sheep guide: monthly management calendar, breeding, parasites, health
+livestock	ACES ANR-2457 Dairy Goat and Sheep Operations in the Southeast.pdf	https://www.aces.edu/blog/topics/livestock/dairy-goat-and-sheep-operations-in-the-southeast-production-guide/	Dairy goats and sheep in the Southeast: feeding, kidding, milking, FAMACHA parasite control, health (2018)
+livestock	BC Small Lot Pork Producer Manual.pdf	https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/agricultural-land-and-environment/strengthening-farming/farm-practices/small-lot-pork-manual/bc_small_lot_pork_producer_resource_manual.pdf	Raising a few pigs: housing, feeding, breeding and farrowing, herd health exam, handling (2020)
+livestock	Purdue AS-671 At-Home Hog Slaughter.pdf	https://www.extension.purdue.edu/extmedia/AS/AS-671-W.pdf	Step-by-step hog slaughter: stunning, bleeding, scalding or skinning, evisceration, chilling
+livestock	USDA AH335 Beekeeping in the United States.pdf	https://ageconsearch.umn.edu/record/322041	Agriculture Handbook 335: hives, colony management, queens, honey extraction, diseases (1980; predates varroa)
+livestock	HBHC Tools for Varroa Management 9th Ed.pdf	https://honeybeehealthcoalition.org/resources/varroa-management/	Varroa mite sampling, thresholds and every treatment option with doses (2026)
