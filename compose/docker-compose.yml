@@ -10,6 +10,7 @@ services:
     environment:
       KIWIX_UPSTREAM: kiwix:8080
       PORTAL_UPSTREAM: portal:8099
+      SEARCH_UPSTREAM: search:8098
     volumes:
       - ../pi/Caddyfile:/etc/caddy/Caddyfile:ro
       - ${LIBRARY_DIR:-../build/library}:/srv/library:ro
@@ -33,6 +34,20 @@ services:
       PORTAL_LISTEN: 0.0.0.0:8099
     volumes:
       - ../pi/captive/captive-portal.py:/app/captive-portal.py:ro
+    restart: unless-stopped
+
+  # Keyword search works alone; AI search needs Ollama on the Mac with SEARCH_MODEL pulled.
+  search:
+    image: python:3.14-alpine
+    command: ["python3", "-I", "/app/library-search.py"]
+    environment:
+      SEARCH_LISTEN: 0.0.0.0:8098
+      KIWIX_URL: http://kiwix:8080
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      SEARCH_MODEL: ${SEARCH_MODEL:-qwen3:1.7b}
+    volumes:
+      - ../pi/search/library-search.py:/app/library-search.py:ro
+      - ${LIBRARY_DIR:-../build/library}:/srv/library:ro
     restart: unless-stopped
 
 volumes:

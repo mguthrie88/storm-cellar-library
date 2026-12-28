@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the library</title>
+<style>
+  body { font: 17px/1.4 system-ui, sans-serif; max-width: 40em; margin: 1em auto 3em; padding: 0 1em; color: #111; }
+  nav a { color: #333; }
+  form { display: flex; gap: 6px; margin: 1em 0 .5em; }
+  input[type=search] { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid #888; border-radius: 8px; min-width: 0; }
+  button { font: inherit; padding: 10px 14px; border: 1px solid #888; border-radius: 8px; background: #f4f4f4; color: #111; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { color: #555; font-size: .9em; min-height: 1.4em; }
+  #summary { display: none; border: 1px solid #c9a227; background: #fffbea; border-radius: 8px; padding: 12px 14px; margin: 1em 0; }
+  #summary .label { font-size: .85em; color: #6b5300; margin-bottom: .4em; }
+  #summary .text { white-space: pre-wrap; }
+  ol { padding-left: 1.4em; }
+  li { margin: 0 0 1em; }
+  li a { font-weight: 600; }
+  .where { color: #2a6b2a; font-size: .85em; }
+  .snip { color: #333; font-size: .92em; }
+</style>
+</head>
+<body>
+<nav><a href="/">← Home</a></nav>
+<h1>Search the library</h1>
+<form id="f">
+  <input type="search" name="q" id="q" placeholder="Ask a question or type keywords" autocomplete="off" autofocus>
+  <button>Search</button>
+</form>
+<div id="status"></div>
+<button id="sum" hidden>Summarize the top results</button>
+<div id="summary"><div class="label"></div><div class="text"></div></div>
+<ol id="results"></ol>
+<script>
+const $ = (id) => document.getElementById(id);
+const status = (t) => { $('status').textContent = t; };
+let ai = false, current = null, seq = 0;
+
+fetch('/search/api/status').then(r => r.json()).then(s => {
+  ai = s.ai;
+  if (ai) fetch('/search/api/warm').catch(() => {});
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { $('q').value = q; search(q); }
+}).catch(() => status('Search service is not running.'));
+
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  history.replaceState(null, '', '?q=' + encodeURIComponent(q));
+  search(q);
+});
+
+function render(data) {
+  const ol = $('results');
+  ol.replaceChildren();
+  for (const r of data.results) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = r.url; a.textContent = r.title || r.url;
+    const where = document.createElement('div'); where.className = 'where'; where.textContent = r.where;
+    const snip = document.createElement('div'); snip.className = 'snip'; snip.innerHTML = r.snippet;  // escaped by the server
+    li.append(a, where, snip);
+    ol.append(li);
+  }
+}
+
+async function search(q) {
+  const my = ++seq;
+  current = { q, queries: [], results: [] };
+  $('summary').style.display = 'none';
+  $('sum').hidden = true;
+  status('Searching…');
+  try {
+    const quick = await (await fetch('/search/api/find?' + new URLSearchParams({ q }))).json();
+    if (my !== seq) return;
+    current.results = quick.results;
+    render(quick);
+    $('sum').hidden = !ai || !quick.results.length;
+    if (!ai) { status(quick.results.length ? `${quick.results.length} results` : 'Nothing found. Try other words.'); return; }
+    status('Looking for more with AI (about 10–30 seconds)…');
+    const more = await (await fetch('/search/api/find?' + new URLSearchParams({ q, ai: 1 }))).json();
+    if (my !== seq) return;
+    if (more.ai_error) { status('AI search failed; showing keyword results.'); return; }
+    current.queries = more.queries;
+    current.results = more.results;
+    render(more);
+    $('sum').hidden = !more.results.length;
+    status(more.queries.length ? 'Also searched for: ' + more.queries.join(' · ') : '');
+  } catch (e) {
+    if (my === seq) status('Search failed: ' + e.message);
+  }
+}
+
+$('sum').addEventListener('click', async () => {
+  const c = current, my = seq;
+  if (!c || !c.results.length) return;
+  const sources = c.results.slice(0, 4).map(r => ({ url: r.url, title: r.title }));
+  const box = $('summary'), text = box.querySelector('.text');
+  box.querySelector('.label').textContent = `AI-generated summary of results 1–${sources.length}. It can be wrong: check the sources, especially for medical, electrical and water-safety advice.`;
+  text.textContent = 'Reading the sources… (a minute or two on the Pi)';
+  box.style.display = 'block';
+  $('sum').disabled = true;
+  let out = '';
+  try {
+    const r = await fetch('/search/api/summarize', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: c.q, queries: c.queries, sources }) });
+    if (!r.ok) throw new Error((await r.json()).error || r.status);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done || my !== seq) break;
+      out += dec.decode(value, { stream: true });
+      text.textContent = out;
+    }
+    if (my === seq) linkCitations(text, out, sources);
+  } catch (e) {
+    if (my === seq) text.textContent = 'Summary failed: ' + e.message;
+  } finally {
+    $('sum').disabled = false;
+  }
+});
+
+function linkCitations(el, s, sources) {
+  el.replaceChildren();
+  for (const part of s.split(/(\[\d+\])/)) {
+    const m = part.match(/^\[(\d+)\]$/), src = m && sources[m[1] - 1];
+    if (src) {
+      const a = document.createElement('a');
+      a.href = src.url; a.textContent = part; a.title = src.title;
+      el.append(a);
+    } else {
+      el.append(part);
+    }
+  }
+}
+</script>
+</body>
+</html>

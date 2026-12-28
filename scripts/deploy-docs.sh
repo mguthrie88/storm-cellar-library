@@ -13,3 +13,4 @@ args=("$root/content/$topic-docs.tsv" "$title" "$stage/index.html")
 python3 -I "$root/scripts/make-docs-index.py" "${args[@]}"
 pi_rsync -a "$stage/" "$pi:/srv/library/docs/$topic/"
 pi_ssh "sudo chmod -R a+rX /srv/library/docs/$topic && du -sh /srv/library/docs/$topic && df -h /srv | tail -1"
+pi_ssh 'if [ -f /usr/local/lib/localpi/index-docs.py ]; then sudo python3 -I /usr/local/lib/localpi/index-docs.py | tail -1; fi'

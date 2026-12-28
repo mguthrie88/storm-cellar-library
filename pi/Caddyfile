@@ -4,9 +4,14 @@ http://captive.apple.com, http://www.appleiphonecell.com, http://www.itools.info
 }
 
 :80 {
-	@text not path *.pmtiles *.pbf *.png *.pdf
+	@text not path *.pmtiles *.pbf *.png *.pdf /search/api/*
 	encode @text gzip
 
+	handle /search/api/* {
+		reverse_proxy {$SEARCH_UPSTREAM:localhost:8098} {
+			flush_interval -1
+		}
+	}
 	handle /portal/* {
 		reverse_proxy {$PORTAL_UPSTREAM:localhost:8099}
 	}
