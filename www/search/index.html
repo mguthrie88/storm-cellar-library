@@ -3,36 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search the library</title>
+<title>Search: Storm Cellar Library</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/storm.css">
 <style>
-  body { font: 17px/1.4 system-ui, sans-serif; max-width: 40em; margin: 1em auto 3em; padding: 0 1em; color: #111; }
-  nav a { color: #333; }
-  form { display: flex; gap: 6px; margin: 1em 0 .5em; }
-  input[type=search] { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid #888; border-radius: 8px; min-width: 0; }
-  button { font: inherit; padding: 10px 14px; border: 1px solid #888; border-radius: 8px; background: #f4f4f4; color: #111; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
-  #status { color: #555; font-size: .9em; min-height: 1.4em; }
-  #summary { display: none; border: 1px solid #c9a227; background: #fffbea; border-radius: 8px; padding: 12px 14px; margin: 1em 0; }
-  #summary .label { font-size: .85em; color: #6b5300; margin-bottom: .4em; }
+  #status { color: var(--rain); font-size: .9rem; min-height: 1.4em; }
+  #summary { display: none; border: 1px solid var(--lantern); background: #2a2416; border-radius: 4px; padding: .8rem 1rem; margin: 1rem 0; }
+  #summary .label { font-size: .85rem; color: var(--lantern); margin-bottom: .4em; }
   #summary .text { white-space: pre-wrap; }
   ol { padding-left: 1.4em; }
-  li { margin: 0 0 1em; }
+  li { margin: 0 0 1.1em; }
   li a { font-weight: 600; }
-  .where { color: #2a6b2a; font-size: .85em; }
-  .snip { color: #333; font-size: .92em; }
+  .where { color: var(--rain); font-size: .85rem; }
+  .snip { font-size: .92rem; }
+  .snip b { color: var(--paper); }
 </style>
 </head>
 <body>
-<nav><a href="/">← Home</a></nav>
+<header class="strip"><a href="/"><span>&larr;</span>Storm Cellar Library</a></header>
+<main class="wrap">
 <h1>Search the library</h1>
-<form id="f">
-  <input type="search" name="q" id="q" placeholder="Ask a question or type keywords" autocomplete="off" autofocus>
+<form class="search" id="f">
+  <input type="search" name="q" id="q" placeholder="Ask a question or search" autocomplete="off" autofocus>
   <button>Search</button>
 </form>
 <div id="status"></div>
-<button id="sum" hidden>Summarize the top results</button>
+<button id="sum" class="quiet" hidden>Summarize the top results</button>
 <div id="summary"><div class="label"></div><div class="text"></div></div>
 <ol id="results"></ol>
+</main>
 <script>
 const $ = (id) => document.getElementById(id);
 const status = (t) => { $('status').textContent = t; };

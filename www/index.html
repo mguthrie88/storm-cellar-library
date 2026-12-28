@@ -3,36 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offline library</title>
-<style>
-  body { font: 17px/1.4 system-ui, sans-serif; max-width: 34em; margin: 2em auto; padding: 0 1em; }
-  h2 { font-size: 1em; margin: 1.6em 0 .4em; color: #555; text-transform: uppercase; letter-spacing: .05em; }
-  a.big { display: block; padding: 14px 16px; margin: 10px 0; border: 1px solid #888; border-radius: 8px; text-decoration: none; color: #111; }
-  a.big small { display: block; color: #555; }
-  form.search { display: flex; gap: 6px; }
-  form.search input { flex: 1; min-width: 0; font: inherit; padding: 12px; border: 1px solid #888; border-radius: 8px; }
-  form.search button { font: inherit; padding: 12px 16px; border: 1px solid #888; border-radius: 8px; background: #f4f4f4; color: #111; }
-</style>
+<meta name="theme-color" content="#202c38">
+<title>Storm Cellar Library</title>
+<link rel="preload" href="/assets/big-shoulders-stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/storm.css">
 </head>
 <body>
-<h1>Offline library</h1>
+<header class="hero">
+  <div class="wrap">
+    <h1>Storm Cellar Library</h1>
+    <p>Guides, manuals and maps that work without the grid or the internet.</p>
+  </div>
+  <svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f2b84b" stop-opacity=".6"/>
+        <stop offset=".45" stop-color="#f2b84b" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a4632"/>
+        <stop offset="1" stop-color="#33281d"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#9fb0c2" stroke-opacity=".22" stroke-width="1.3" stroke-linecap="round">
+      <path d="M30 4l-12 34M95 22l-12 34M160 0l-12 34M228 30l-12 34M292 8l-12 34M350 40l-12 34M418 2l-12 34M480 26l-12 34M545 6l-12 34M612 34l-12 34M676 10l-12 34M742 28l-12 34M790 0l-12 34"/>
+      <path d="M60 64l-12 34M130 82l-12 34M200 58l-12 34M265 90l-12 34M390 70l-12 34M455 96l-12 34M520 62l-12 34M585 88l-12 34M710 76l-12 34M770 92l-12 34"/>
+    </g>
+    <path fill="#273442" d="M0 150 C60 118 110 126 160 136 C220 112 270 96 330 120 C390 100 440 88 500 112 C560 92 620 84 680 106 C730 96 770 100 800 110 V230 H0Z"/>
+    <path fill="#1f2a35" d="M0 178 C70 156 140 160 210 170 C280 150 350 146 420 162 C500 148 560 150 620 162 C690 150 750 152 800 160 V230 H0Z"/>
+    <ellipse cx="540" cy="204" rx="170" ry="60" fill="url(#glow)"/>
+    <path fill="#141b22" d="M0 214 C150 200 300 206 430 208 C520 210 560 192 600 186 C660 176 730 168 800 172 V230 H0Z"/>
+    <g transform="translate(-90 4)">
+    <path fill="url(#wood)" d="M552 192 L690 160 L708 198 L570 230 Z"/>
+    <path stroke="#1d160f" stroke-width="1.6" d="M579.6 185.6 L597.6 223.6 M607.2 179.2 L625.2 217.2 M634.8 172.8 L652.8 210.8 M662.4 166.4 L680.4 204.4"/>
+    <path stroke="#f2b84b" stroke-opacity=".35" stroke-width="8" stroke-linecap="round" d="M563 210.5 L697 179.5"/>
+    <path stroke="#ffd98a" stroke-width="2.6" stroke-linecap="round" d="M561 211 L699 179"/>
+    </g>
+  </svg>
+</header>
 
-<form class="search" action="/search/">
-  <input type="search" name="q" placeholder="Search guides, manuals and the library" aria-label="Search">
-  <button>Search</button>
-</form>
+<main class="wrap">
+  <form class="search" action="/search/" role="search">
+    <input type="search" name="q" placeholder="Ask a question or search" aria-label="Search the library">
+    <button>Search</button>
+  </form>
 
-<h2>Guides (PDF)</h2>
-<a class="big" href="/docs/water/">Water<small>Drinking water, springs and wells, sanitation, graywater</small></a>
-<a class="big" href="/docs/medical/">Medical<small>Care without a hospital: trauma, medicines, dental, children, pregnancy, nursing</small></a>
-<a class="big" href="/docs/food/">Food<small>NC gardening, fruit, grain, canning and curing, livestock, bees</small></a>
-<a class="big" href="/docs/power/">Power and repair<small>Solar and batteries, generators, wiring, plumbing, building, heat</small></a>
-<a class="big" href="/docs/mechanical/">Mechanical<small>Small engines, chainsaws, cars and trucks, fuel storage</small></a>
-<a class="big" href="/docs/army/">Army manuals<small>Survival, first aid, casualty care, field water, sanitation, cold weather</small></a>
+  <h2>Guides</h2>
+  <div class="crates">
+    <a class="crate" href="/docs/water/"><b>Water</b>Drinking water, springs and wells, sanitation, graywater</a>
+    <a class="crate" href="/docs/medical/"><b>Medical</b>Care without a hospital: trauma, medicines, dental, children, pregnancy, nursing</a>
+    <a class="crate" href="/docs/food/"><b>Food</b>NC gardening, fruit, grain, canning and curing, livestock, bees</a>
+    <a class="crate" href="/docs/power/"><b>Power and repair</b>Solar and batteries, generators, wiring, plumbing, building, heat</a>
+    <a class="crate" href="/docs/mechanical/"><b>Mechanical</b>Small engines, chainsaws, cars and trucks, fuel storage</a>
+    <a class="crate" href="/docs/army/"><b>Army manuals</b>Survival, first aid, casualty care, field water, sanitation, cold weather</a>
+  </div>
 
-<h2>Browse and search</h2>
-<a class="big" href="/kiwix/">Library<small>Military medicine, MedlinePlus, post-disaster PDFs, Appropedia, Q&amp;A sites (DIY, gardening, mechanics, ham...), Gutenberg farm and technology books</small></a>
-<a class="big" href="/maps/">Maps<small>Street map of the region</small></a>
+  <h2>Books, sites and maps</h2>
+  <div class="crates">
+    <a class="crate" href="/kiwix/"><b>Library</b>Military medicine, MedlinePlus, post-disaster PDFs, Appropedia, Q&amp;A sites (DIY, gardening, mechanics, ham...), Gutenberg farm and technology books</a>
+    <a class="crate" href="/maps/"><b>Maps</b>Street map of the region</a>
+  </div>
+</main>
 
 <script>fetch('/portal/allow', {cache: 'no-store'}).catch(() => {});</script>
 </body>

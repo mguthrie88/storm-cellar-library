@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documents{{if .CanGoUp}}: {{html .Name}}{{end}}</title>
-<style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 1rem auto; padding: 0 1rem; }
-  li { margin: .5rem 0; }
-  small { color: #777; }
-</style>
+<title>Documents{{if .CanGoUp}}: {{html .Name}}{{end}}: Storm Cellar Library</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/storm.css">
 </head>
 <body>
-<a href="/">&larr; Library home</a>{{if .CanGoUp}} &middot; <a href="..">Up one folder</a>{{end}}
+<header class="strip"><a href="/"><span>&larr;</span>Storm Cellar Library</a></header>
+<main class="wrap">
+{{if .CanGoUp}}<p class="crumbs"><a href="..">Up one folder</a></p>{{end}}
 <h1>Documents{{if .CanGoUp}}: {{html .Name}}{{end}}</h1>
-<ul>
+<ul class="docs">
 {{- range .Items}}
 <li><a href="{{html .URL}}">{{html .Name}}</a>{{if not .IsDir}} <small>{{.HumanSize}}</small>{{end}}</li>
 {{- end}}
 </ul>
+</main>
 </body>
 </html>

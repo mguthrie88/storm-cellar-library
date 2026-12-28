@@ -10,4 +10,10 @@ Vendored in `www/maps/`:
 | `fonts/` | [basemaps-assets](https://github.com/protomaps/basemaps-assets) (Noto Sans glyphs) | SIL OFL 1.1 (`fonts/OFL.txt`) |
 | `sprites/` | basemaps-assets, derived from [tangrams/icons](https://github.com/tangrams/icons) | MIT |
 
+Vendored in `www/assets/`:
+
+| Files | Project | License |
+|---|---|---|
+| `big-shoulders-stencil.woff2` | [Big Shoulders Stencil](https://github.com/xotypeco/big_shoulders) (Latin subset from Google Fonts) | SIL OFL 1.1 (`OFL-BigShouldersStencil.txt`) |
+
 Downloaded at build time, not stored here: map tiles from the [Protomaps](https://protomaps.com) planet build (OpenStreetMap data, ODbL), ZIM files from [Kiwix](https://download.kiwix.org), and PDFs from the publishers listed in `content/*-docs.tsv`, each under its own terms.
