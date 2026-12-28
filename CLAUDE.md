@@ -23,7 +23,7 @@ A low-power resource server reachable when the grid and internet are down: survi
 - Known gaps: Navy Utilitiesman, Construction Mechanic Basic and Engineman (media.defense.gov 403s curl), Primary Trauma Care manual, hand-grain growing, lithium/power-station care (save the power station's manual). EPA Manual of Individual Water Supply Systems is a scan with no text layer.
 - Maps: `/srv/library/www/maps/southeast.pmtiles` (2.1GB for the default bbox -84.4,32.0,-75.2,39.5, zoom 0-15: NC/SC/VA plus edges of neighbors), cut from the Protomaps planet build with `pmtiles extract` by `scripts/make-maps.sh` (`MAP_BBOX`, `MAP_MAXZOOM`). The viewer takes its bounds from the file's header; its place buttons and opening view come from `MAP_PLACES`/`MAP_START`, which `deploy-www.sh` writes to `/srv/library/www/maps/config.js` (not in the repo). Headless browsers without a GPU take ~3 min to draw it (software WebGL); real devices are fast.
 - Ollama: `scripts/setup-ollama.sh [model ...]` installs the arm64 release without its CUDA libraries (~80MB instead of 1.8GB) as `ollama.service` (source `pi/ollama.service`: DynamicUser, models in `/var/lib/ollama/models`, `127.0.0.1:11434`). CPU only. Default 5 min keep-alive: idle uses no CPU; a loaded model holds RAM.
-- AI search (planned, decided 2026-12-28): the model turns a question into keyword searches over Kiwix and a PDF text index, results show first with links, and a Summarize button writes a short cited answer on request.
+- Search `/search/` (`scripts/setup-search.sh`, sources in `pi/search/`): `library-search.service` (Python, `127.0.0.1:8098`, DynamicUser, read-only `/srv/library`) merges Kiwix full-text results with an SQLite FTS5 index of PDF pages (`/srv/library/generated/docs-search.sqlite`, built by `index-docs.py` with pdftotext; `deploy-docs.sh` updates it). Keyword results show at once; then the model (`SEARCH_MODEL`, default qwen3:1.7b) writes extra queries (~20s), and a Summarize button streams a cited answer (~30-60s, labeled AI-generated). Caddy proxies `/search/api/*` unbuffered and uncompressed so the summary streams.
 
 ## Build notes
 
@@ -50,7 +50,7 @@ A low-power resource server reachable when the grid and internet are down: survi
 - Radio: repeaters (ham + GMRS) for the home region plus linked repeater networks that reach into it. Mark how each is linked (RF vs internet) and backup power, since internet links fail in a grid-down event.
 - RepeaterBook terms (checked 2026-12-23): exports allowed for registered users' personal use, no redistribution; "offline bundling", bulk extraction and API access need written approval; no scraping. Don't automate pulls without that approval. myGMRS terms not yet readable (JS-rendered).
 
-Pending: ham/GMRS and NOAA content, search across the doc PDFs (Kiwix doesn't index them).
+Pending: ham/GMRS and NOAA content.
 
 ## Layout
 

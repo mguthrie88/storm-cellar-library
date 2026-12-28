@@ -9,6 +9,7 @@ An offline reference library on a Raspberry Pi: survival, medical, food, water, 
   - `/kiwix/`: ZIM collections (post-disaster, Appropedia, MedlinePlus, military medicine, Gutenberg agriculture and technology, and more) with full-text search.
   - `/docs/`: curated PDF shelves (water, medical, food, power, mechanical) with source links.
   - `/maps/`: vector map of the area you pick (default NC, SC, VA and their borders), zoom 0-15.
+  - `/search/`: one search over the Kiwix books and the PDFs. A small local model (Ollama, CPU only) adds related searches and, on request, writes a short summary that cites its sources.
 - `wifi-mode` on the Pi to switch between hotspot and joining a normal Wi-Fi network.
 
 ## Needs
@@ -26,6 +27,8 @@ scripts/setup-hotspot.sh    # hostapd, dnsmasq, wifi-mode; does not switch Wi-Fi
 scripts/setup-captive-portal.sh
 scripts/download-zims.sh    # ~20GB in the background; journalctl -fu library-download on the Pi
 scripts/make-maps.sh        # cuts the map extract on the Pi (~2GB for the default bbox)
+scripts/setup-ollama.sh qwen3:1.7b   # local model for search, localhost only (~1.5GB)
+scripts/setup-search.sh     # PDF text index and the search service (after the PDF shelves are deployed)
 ```
 
 Then on the Pi, `wifi-mode ap` turns on the hotspot. Do this over Ethernet: the Pi leaves any Wi-Fi network it was on, and `wifi-mode client` goes back.

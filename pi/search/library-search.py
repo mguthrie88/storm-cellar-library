@@ -39,13 +39,17 @@ Sources:
 {sources}"""
 
 
+# Private-use characters: symbol-font bullets from PDFs, which phones draw as boxes.
+PRIVATE = re.compile("[\ue000-\uf8ff]")
+
+
 def terms(text):
     return [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 1]
 
 
 def mark(text):
     """Escape text whose matches are wrapped in \\x02...\\x03, then turn those into <b> tags."""
-    return html.escape(text).replace("\x02", "<b>").replace("\x03", "</b>")
+    return html.escape(PRIVATE.sub("", text)).replace("\x02", "<b>").replace("\x03", "</b>")
 
 
 def kiwix_search(q, n=10):
@@ -141,7 +145,7 @@ def page_text(url):
                              (urllib.parse.unquote(path), int(frag or 1))).fetchone()
         finally:
             db.close()
-        return row[1] if row else ""
+        return PRIVATE.sub("", row[1]) if row else ""
     if url.startswith("/kiwix/content/") and ".." not in url:
         with urllib.request.urlopen(KIWIX + url, timeout=30) as r:
             raw = r.read(3_000_000).decode("utf-8", "replace")
